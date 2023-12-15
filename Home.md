@@ -8,22 +8,23 @@ Prophet, on the other hand, emerges as a distinct facet of the Generalized Addit
 
 But let's start by introducing the first experiment: we analysed FLUX data from 2018 to 2023 (data that is freely available on Yahoo finance or Kaggle).
 
-<h2> Why we chose ARIMA</h2>
+ Why we chose ARIMA
 
-    <h3>Suitability for Stationary Data</h3> ARIMA is effective when dealing with <b>stationary time series data</b>, where statistical properties like mean and variance remain constant over time. After having looked at the FLUX crypto currency, we noticed a certain stability; we could have chosen a different and more fluctuating crypto but this was the currency we were requested to look into!
+    Suitability for Stationary Data ARIMA is effective when dealing with <b>stationary time series data</b>, where statistical properties like mean and variance remain constant over time. After having looked at the FLUX crypto currency, we noticed a certain stability; we could have chosen a different and more fluctuating crypto but this was the currency we were requested to look into!
 
     <h3>Handling Seasonality</3> ARIMA can be adapted to handle seasonality in the data, which is crucial for capturing periodic trends that might be present in cryptocurrency markets. In our case, we tried to enter multiple 'seasonal' facts using the Federal Reserve Board but other data can be used such as national holidays, specific days (such as Black Friday in sales or Summer and/or Winter for hospitality). It is important to understand, from the data, what "seasonality" means. 
 
     <h3>Interpretability</h3> ARIMA provides interpretable components (autoregressive, integrated, moving average) that can offer insights into the underlying patterns in the data.
 
-<h2>The three main parameters</h2>
+The three main parameters
 
 
-    <b>p</b>: The number of autoregressive terms, which represents the number of past values of the series that are used to predict the current value.
-    <b>d</b>: The degree of differencing, which represents the number of times that the series is differenced to make it stationary.
-   <b> q</b>: The number of moving average terms, which represents the number of past forecast errors that are used to predict the current forecast error.
+    p: The number of autoregressive terms, which represents the number of past values of the series that are used to predict the current value.
+    d: The degree of differencing, which represents the number of times that the series is differenced to make it stationary.
+    q: The number of moving average terms, which represents the number of past forecast errors that are used to predict the current forecast error.
 
-<h2>Prophet</h2>
+Prophet
+
 Let's now delve into another algorithm very much used in forecasting. <b>Prophet</b>  was developed by <b>Facebook</b> for forecasting <b>time series data</b>. It is based on the idea of a general <b>additive model</b>, which allows for the <b>decomposition of the time series into trend, seasonality, and noise components</b>. Unlike with the ARIMA model, Prophet automatically detects the seasonality of the data and can also handle changes in trend over time. Prophet therefore identifies in the data the potential seasonalities. Which is great. 
 
 Bayesian Time Series Analysis:
@@ -36,7 +37,7 @@ Bayesian Time Series Analysis:
 
 **Let's now delve into the RCode for ARIMA step by step**
 
-# Install and load necessary packages
+<h2> Install and load necessary packages
 # Install and load necessary packages
 install.packages(c("forecast", "tseries"))
 library(forecast)
@@ -179,5 +180,5 @@ polygon(c(time(forecast_values_no_easter), rev(time(forecast_values_no_easter)))
         c(forecast_values_no_easter$Lo.95, rev(forecast_values_no_easter$Hi.95)),
         col = shade_color, border = NA)
 
-# Show the plot`
+# Show the plot </h2>
 
