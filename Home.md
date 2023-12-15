@@ -42,148 +42,118 @@ Bayesian Time Series Analysis:
 
 **Let's now delve into the RCode for ARIMA step by step**
 
-<h2> Install and load necessary packages
-# Install and load necessary packages
-install.packages(c("forecast", "tseries"))
-library(forecast)
-library(tseries)
 
-# Load your cryptocurrency dataset (replace 'your_data.csv' with your actual data file)
-data <- read.csv("your_data.csv")
+`# Load your cryptocurrency dataset (replace 'your_data.csv' with your actual data file)`
 
-# Ensure that the date column is in the correct format
-data$Date <- as.Date(data$Date)
+`data <- read.csv("your_data.csv")`
 
-# Check for missing values
-sum(is.na(data))
+`# Ensure that the date column is in the correct format`
 
-# If there are missing values, you may choose to remove them or impute them
+`data$Date <- as.Date(data$Date)`
 
-# Check data types
-str(data)
+`# Check for missing values`
 
-# Convert numeric columns to numeric (if needed)
-numeric_cols <- c("Open", "High", "Low", "Close", "Adj Close", "Volume")
-data[numeric_cols] <- lapply(data[numeric_cols], as.numeric)
+`sum(is.na(data))`
 
-# Check for stationarity using Augmented Dickey-Fuller test
-adf_test_close <- adf.test(data$Close)
-print(adf_test_close)
+`# If there are missing values, you may choose to remove them or impute them`
 
-# If the data is not stationary, perform differencing to make it stationary
-if (adf_test_close$p.value > 0.05) {
-  diff_data_close <- diff(data$Close)
-  adf_test_diff_close <- adf.test(diff_data_close)
-  print(adf_test_diff_close)
+`# Check data types`
+
+`str(data)`
+
+`# Convert numeric columns to numeric (if needed)`
+
+`numeric_cols <- c("Open", "High", "Low", "Close", "Adj Close", "Volume")`
+
+`data[numeric_cols] <- lapply(data[numeric_cols], as.numeric)`
+
+`# Check for stationarity using Augmented Dickey-Fuller test`
+
+`adf_test_close <- adf.test(data$Close)`
+
+`print(adf_test_close)`
+
+
+`# If the data is not stationary, perform differencing to make it stationary`
+
+`if (adf_test_close$p.value > 0.05) {`
+
+  `diff_data_close <- diff(data$Close)`
+
+  `adf_test_diff_close <- adf.test(diff_data_close)`
+
+  `print(adf_test_diff_close)`
+
   
-  # Update the data with differenced series
-  data$Close <- c(NA, diff_data_close)
-}
+  `# Update the data with differenced series`
 
-# Fit ARIMA model
-arima_model_close <- auto.arima(data$Close)
+  `data$Close <- c(NA, diff_data_close)`
+`}`
 
-# Print the model summary
-summary(arima_model_close)
+`# Fit ARIMA model`
 
-# Forecast future prices, considering Easter seasonality
-num_periods <- 6  # Forecast for the first 6 months of 2024
-ts_data <- ts(data$Close, start = start(data$Date), frequency = 1) #Create a time series object
-easter_dates <- data$Date >= as.Date("2024-03-29") & data$Date <= as.Date("2024-04-04")
+`arima_model_close <- auto.arima(data$Close)`
 
-# Create a dummy variable for Easter seasonality
-data$Easter <- ifelse(easter_dates, 1, 0)
 
-# Combine ARIMA with Easter seasonality in your model
-arima_model_easter <- auto.arima(data$Close ~ data$Easter)
+`# Print the model summary`
 
-# Print the model summary
-summary(arima_model_easter)
+`summary(arima_model_close)`
 
-# Forecast future prices with Easter seasonality
-forecast_values_easter <- forecast(arima_model_easter, h = num_periods)
+`# Create a time series object`
 
-# Print the forecast values
-print(forecast_values_easter)
+`ts_data <- ts(data$Close, start = start(data$Date), frequency = 1)`
 
-library(tseries)
+`# Fit ARIMA model without Easter because we assessed that it has no impact.`
 
-# Load your cryptocurrency dataset (replace 'your_data.csv' with your actual data file)
-data <- read.csv("your_data.csv")
+`arima_model_no_easter <- auto.arima(ts_data)`
 
-# Ensure that the date column is in the correct format
-data$Date <- as.Date(data$Date)
+`# Print the model summary`
 
-# Check for missing values
-sum(is.na(data))
+`summary(arima_model_no_easter)`
 
-# If there are missing values, you may choose to remove them or impute them
+`# Forecast future prices without Easter`
 
-# Check data types
-str(data)
+`num_periods <- 6  # Forecast for the first 6 months of 2024`
 
-# Convert numeric columns to numeric (if needed)
-numeric_cols <- c("Open", "High", "Low", "Close", "Adj Close", "Volume")
-data[numeric_cols] <- lapply(data[numeric_cols], as.numeric)
+`forecast_values_no_easter <- forecast(arima_model_no_easter, h = num_periods)`
 
-# Check for stationarity using Augmented Dickey-Fuller test
-adf_test_close <- adf.test(data$Close)
-print(adf_test_close)
+`# Print the forecast values`
 
-# If the data is not stationary, perform differencing to make it stationary
-if (adf_test_close$p.value > 0.05) {
-  diff_data_close <- diff(data$Close)
-  adf_test_diff_close <- adf.test(diff_data_close)
-  print(adf_test_diff_close)
-  
-  # Update the data with differenced series
-  data$Close <- c(NA, diff_data_close)
-}
+`print(forecast_values_no_easter)`
 
-# Fit ARIMA model
-arima_model_close <- auto.arima(data$Close)
+`# Assuming 'forecast_values_no_easter' contains your forecast results`
 
-# Print the model summary
-summary(arima_model_close)
+`library(forecast)`
 
-# Create a time series object
-ts_data <- ts(data$Close, start = start(data$Date), frequency = 1)
+`# Plot the forecast`
 
-# Fit ARIMA model without Easter
-arima_model_no_easter <- auto.arima(ts_data)
+`plot(forecast_values_no_easter, main = "ARIMA Forecast without Easter",`
+     `xlab = "Time", ylab = "Close Price", ylim = c(-0.1, 0.1))`
 
-# Print the model summary
-summary(arima_model_no_easter)
+`# Add the observed data to the plot`
+`lines(ts_data, col = "blue", lwd = 2)`
 
-# Forecast future prices without Easter
-num_periods <- 6  # Forecast for the first 6 months of 2024
-forecast_values_no_easter <- forecast(arima_model_no_easter, h = num_periods)
+`# Add legend`
+`legend("topright", legend = c("Forecast", "Observed"),`
 
-# Print the forecast values
-print(forecast_values_no_easter)
+       `col = c("black", "blue"), lty = c(1, 1), lwd = c(1, 2))`
 
-# Assuming 'forecast_values_no_easter' contains your forecast results
-library(forecast)
+`# Add shaded areas for prediction intervals`
 
-# Plot the forecast
-plot(forecast_values_no_easter, main = "ARIMA Forecast without Easter",
-     xlab = "Time", ylab = "Close Price", ylim = c(-0.1, 0.1))
+`shade_color <- rgb(0.8, 0.8, 0.8, alpha = 0.5)`
 
-# Add the observed data to the plot
-lines(ts_data, col = "blue", lwd = 2)
+`polygon(c(time(forecast_values_no_easter), rev(time(forecast_values_no_easter))),`
 
-# Add legend
-legend("topright", legend = c("Forecast", "Observed"),
-       col = c("black", "blue"), lty = c(1, 1), lwd = c(1, 2))
+        `c(forecast_values_no_easter$Lo.80, rev(forecast_values_no_easter$Hi.80)),`
 
-# Add shaded areas for prediction intervals
-shade_color <- rgb(0.8, 0.8, 0.8, alpha = 0.5)
-polygon(c(time(forecast_values_no_easter), rev(time(forecast_values_no_easter))),
-        c(forecast_values_no_easter$Lo.80, rev(forecast_values_no_easter$Hi.80)),
-        col = shade_color, border = NA)
-polygon(c(time(forecast_values_no_easter), rev(time(forecast_values_no_easter))),
-        c(forecast_values_no_easter$Lo.95, rev(forecast_values_no_easter$Hi.95)),
-        col = shade_color, border = NA)
+        `col = shade_color, border = NA)`
 
-# Show the plot </h2>
+`polygon(c(time(forecast_values_no_easter), rev(time(forecast_values_no_easter))),`
+
+        `c(forecast_values_no_easter$Lo.95, rev(forecast_values_no_easter$Hi.95)),`
+
+        `col = shade_color, border = NA)`
+
+`# Show the plot`
+
 
