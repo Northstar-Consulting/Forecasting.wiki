@@ -10,11 +10,16 @@ But let's start by introducing the first experiment: we analysed FLUX data from 
 
  Why we chose ARIMA
 
-    Suitability for Stationary Data ARIMA is effective when dealing with <b>stationary time series data</b>, where statistical properties like mean and variance remain constant over time. After having looked at the FLUX crypto currency, we noticed a certain stability; we could have chosen a different and more fluctuating crypto but this was the currency we were requested to look into!
+    Suitability for Stationary Data 
 
-    <h3>Handling Seasonality</3> ARIMA can be adapted to handle seasonality in the data, which is crucial for capturing periodic trends that might be present in cryptocurrency markets. In our case, we tried to enter multiple 'seasonal' facts using the Federal Reserve Board but other data can be used such as national holidays, specific days (such as Black Friday in sales or Summer and/or Winter for hospitality). It is important to understand, from the data, what "seasonality" means. 
+ARIMA is effective when dealing with <b>stationary time series data</b>, where statistical properties like mean and variance remain constant over time. After having looked at the FLUX crypto currency, we noticed a certain stability; we could have chosen a different and more fluctuating crypto but this was the currency we were requested to look into!
 
-    <h3>Interpretability</h3> ARIMA provides interpretable components (autoregressive, integrated, moving average) that can offer insights into the underlying patterns in the data.
+    Handling Seasonality 
+
+ARIMA can be adapted to handle seasonality in the data, which is crucial for capturing periodic trends that might be present in cryptocurrency markets. In our case, we tried to enter multiple 'seasonal' facts using the Federal Reserve Board but other data can be used such as national holidays, specific days (such as Black Friday in sales or Summer and/or Winter for hospitality). It is important to understand, from the data, what "seasonality" means. 
+
+    Interpretability
+ ARIMA provides interpretable components (autoregressive, integrated, moving average) that can offer insights into the underlying patterns in the data.
 
 The three main parameters
 
@@ -25,7 +30,7 @@ The three main parameters
 
 Prophet
 
-Let's now delve into another algorithm very much used in forecasting. <b>Prophet</b>  was developed by <b>Facebook</b> for forecasting <b>time series data</b>. It is based on the idea of a general <b>additive model</b>, which allows for the <b>decomposition of the time series into trend, seasonality, and noise components</b>. Unlike with the ARIMA model, Prophet automatically detects the seasonality of the data and can also handle changes in trend over time. Prophet therefore identifies in the data the potential seasonalities. Which is great. 
+Let's now delve into another algorithm very much used in forecasting. Prophet was developed **by Facebook for forecasting time series data. It is based on the idea of a general additive model, which allows for the <b>decomposition of the time series into trend, seasonality, and noise components**. Unlike with the ARIMA model, Prophet automatically detects the seasonality of the data and can also handle changes in trend over time. Prophet therefore identifies in the data the potential seasonalities. Which is great. 
 
 Bayesian Time Series Analysis:
 
